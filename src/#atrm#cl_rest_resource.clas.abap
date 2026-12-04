@@ -282,6 +282,10 @@ METHODS log_tr_events
       EXPORTING ev_status TYPE i
                 ev_reason TYPE string
       RAISING   /atrm/cx_exception.
+METHODS get_client
+      EXPORTING ev_status TYPE i
+                ev_reason TYPE string
+      RAISING   /atrm/cx_exception.
 ENDCLASS.
 
 
@@ -1362,7 +1366,7 @@ CLASS /atrm/cl_rest_resource IMPLEMENTATION.
              test   TYPE flag,
            END OF ty_request,
            BEGIN OF ty_response,
-             test_result TYPE stms_tp_import,
+             test_result TYPE /atrm/cl_transport=>ty_tp_result,
            END OF ty_response.
     DATA: lo_transport    TYPE REF TO /atrm/cl_transport,
           lv_request_json TYPE string,
@@ -1398,7 +1402,7 @@ CLASS /atrm/cl_rest_resource IMPLEMENTATION.
              test   TYPE flag,
            END OF ty_request,
            BEGIN OF ty_response,
-             test_result TYPE stms_tp_import,
+             test_result TYPE /atrm/cl_transport=>ty_tp_result,
            END OF ty_response.
     DATA: lo_transport    TYPE REF TO /atrm/cl_transport,
           lv_request_json TYPE string,
@@ -2290,5 +2294,29 @@ CLASS /atrm/cl_rest_resource IMPLEMENTATION.
     lv_json = get_request_json( ).
     /ui2/cl_json=>deserialize( EXPORTING json = lv_json CHANGING data = ls_request ).
     /atrm/cl_utilities=>reset_table_buffer( ls_request-tabname ).
+  ENDMETHOD.
+
+  METHOD get_client.
+    TYPES: BEGIN OF ty_response,
+             client     TYPE mandt,
+             cccoractiv TYPE cccoractiv,
+           END OF ty_response.
+    DATA: ls_response TYPE ty_response,
+          lo_response TYPE REF TO if_rest_entity.
+
+    IF mo_request->get_method( ) <> if_rest_message=>gc_method_get.
+      ev_status = cl_rest_status_code=>gc_client_error_meth_not_allwd.
+      RETURN.
+    ENDIF.
+
+    " the client of this system, not of the RFC destination: transports are created and changed here
+    /atrm/cl_utilities=>get_client(
+      IMPORTING
+        client     = ls_response-client
+        cccoractiv = ls_response-cccoractiv ).
+
+    lo_response = mo_response->create_entity( ).
+    lo_response->set_content_type( iv_media_type = if_rest_media_type=>gc_appl_json ).
+    lo_response->set_string_data( /ui2/cl_json=>serialize( data = ls_response pretty_name = 'X' ) ).
   ENDMETHOD.
 ENDCLASS.
