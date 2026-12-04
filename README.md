@@ -34,14 +34,14 @@ It acts as a lightweight HTTP layer on top of **trm-server**, exposing the same 
                                 ▼
                   ┌──────────────────────────┐
                   │         trm-rest         │
-                  │  (External REST Layer)   │
+                  │   (REST Wrapper Layer)   │
                   └─────────────┬────────────┘
                                 │
                                 │  TRM APIs
                                 ▼
                   ┌──────────────────────────┐
                   │        trm-server        │
-                  │  (Installed on SAP)      │
+                  │    (Installed on SAP)    │
                   └─────────────┬────────────┘
                                 │
                                 │  Native SAP APIs
