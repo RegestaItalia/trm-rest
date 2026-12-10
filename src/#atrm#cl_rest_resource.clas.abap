@@ -278,6 +278,10 @@ METHODS log_tr_events
       EXPORTING ev_status TYPE i
                 ev_reason TYPE string
       RAISING /atrm/cx_exception.
+    METHODS log_action_output
+      EXPORTING ev_status TYPE i
+                ev_reason TYPE string
+      RAISING   /atrm/cx_exception.
     METHODS reset_table_buffer
       EXPORTING ev_status TYPE i
                 ev_reason TYPE string
@@ -2274,6 +2278,25 @@ CLASS /atrm/cl_rest_resource IMPLEMENTATION.
     /atrm/cl_action_log=>add_events(
       iv_action_id = ls_request-action_id
       it_events = ls_request-events ).
+  ENDMETHOD.
+
+  METHOD log_action_output.
+    TYPES: BEGIN OF ty_request,
+             action_id TYPE /atrm/log_action_id,
+             lines     TYPE /atrm/log_out_t,
+           END OF ty_request.
+    DATA: ls_request TYPE ty_request,
+          lv_json    TYPE string.
+
+    IF mo_request->get_method( ) <> if_rest_message=>gc_method_post.
+      ev_status = cl_rest_status_code=>gc_client_error_meth_not_allwd.
+      RETURN.
+    ENDIF.
+    lv_json = get_request_json( ).
+    /ui2/cl_json=>deserialize( EXPORTING json = lv_json CHANGING data = ls_request ).
+    /atrm/cl_action_output=>add_lines(
+      iv_action_id = ls_request-action_id
+      it_lines = ls_request-lines ).
   ENDMETHOD.
 
   METHOD reset_table_buffer.
