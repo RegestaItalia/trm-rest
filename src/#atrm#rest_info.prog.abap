@@ -21,7 +21,7 @@ CLASS lcl_report DEFINITION FINAL.
                gc_err  TYPE ty_light VALUE 'R',
                gc_info TYPE ty_light VALUE 'I'.
     CONSTANTS gc_root_guid TYPE icfparguid VALUE 'FFFFFFFFFFFFFFFFFFFFFFFFF'.
-    CONSTANTS gc_box_width TYPE i VALUE 120.
+    CONSTANTS gc_box_width TYPE i          VALUE 120.
 
     TYPES: BEGIN OF ty_line,
              is_header TYPE abap_bool,
@@ -31,11 +31,11 @@ CLASS lcl_report DEFINITION FINAL.
            END OF ty_line,
            tyt_line TYPE STANDARD TABLE OF ty_line WITH DEFAULT KEY.
 
-    DATA mv_endpoint TYPE string.
-    DATA mv_errors   TYPE i.
-    DATA mv_warnings TYPE i.
-    DATA ms_node     TYPE ty_node.
-    DATA mt_lines    TYPE tyt_line.
+    DATA mv_endpoint       TYPE string.
+    DATA mv_errors         TYPE i.
+    DATA mv_warnings       TYPE i.
+    DATA ms_node           TYPE ty_node.
+    DATA mt_lines          TYPE tyt_line.
     DATA mv_endpoint_error TYPE string.
 
     METHODS header
@@ -168,7 +168,8 @@ CLASS lcl_report IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    SELECT SINGLE icf_name icfparguid icfnodguid FROM icfservice
+    SELECT SINGLE icf_name icfparguid icfnodguid
+      FROM icfservice
       INTO CORRESPONDING FIELDS OF ms_node
       WHERE icf_name   = gc_service
         AND icfparguid = lv_host_guid.
@@ -195,7 +196,8 @@ CLASS lcl_report IMPLEMENTATION.
       ENDIF.
       lv_parguid = ls_node-icfparguid.
       CLEAR ls_node.
-      SELECT SINGLE icf_name icfparguid icfnodguid FROM icfservice
+      SELECT SINGLE icf_name icfparguid icfnodguid
+        FROM icfservice
         INTO CORRESPONDING FIELDS OF ls_node
         WHERE icfnodguid = lv_parguid.
       IF sy-subrc <> 0.
@@ -626,10 +628,10 @@ CLASS lcl_report IMPLEMENTATION.
     FORMAT COLOR COL_HEADING INTENSIFIED ON.
     WRITE: / sy-vline NO-GAP,
              (118) 'Use this endpoint to connect a TRM client via REST' NO-GAP,
-             AT lv_pos sy-vline.
+         AT lv_pos sy-vline.
     FORMAT RESET.
     WRITE: / sy-vline NO-GAP,
-             AT lv_pos sy-vline.
+         AT lv_pos sy-vline.
     IF mv_endpoint IS NOT INITIAL.
       FORMAT COLOR COL_POSITIVE INTENSIFIED ON.
     ELSE.
@@ -637,15 +639,15 @@ CLASS lcl_report IMPLEMENTATION.
     ENDIF.
     WRITE: / sy-vline NO-GAP,
              3(114) lv_endpoint,
-             AT lv_pos sy-vline.
+         AT lv_pos sy-vline.
     FORMAT RESET.
     WRITE: / sy-vline NO-GAP,
-             AT lv_pos sy-vline.
+         AT lv_pos sy-vline.
     WRITE: / sy-vline NO-GAP,
              3 lv_icon AS ICON,
              lv_verdict,
              lv_counts,
-             AT lv_pos sy-vline.
+         AT lv_pos sy-vline.
     ULINE AT /1(lv_pos).
   ENDMETHOD.
 
