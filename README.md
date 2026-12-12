@@ -11,6 +11,8 @@
 | Regesta S.p.A.                                  | [https://www.regestaitalia.eu/](https://www.regestaitalia.eu/) |
 | Clarex S.r.l.                                   | [https://www.clarex.it/](https://www.clarex.it/)               |
 
+**Minimum tested release**: SAP_BASIS 758 SP2
+
 [trm-rest](https://trmregistry.com/package/trm-rest) is the REST wrapper of the server-side component of TRM.
 
 🚚 **TRM (Transport Request Manager)** is an open-source package manager for SAP ABAP that publishes, installs, updates, and uninstalls versioned software through CTS transports.
