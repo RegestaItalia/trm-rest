@@ -1,6 +1,6 @@
-interface /ATRM/IF_REST
-  public .
+INTERFACE /atrm/if_rest
+  PUBLIC.
 
 
-  constants VERSION type STRING value '7.2.0' ##NO_TEXT.
-endinterface.
+  CONSTANTS version TYPE string VALUE '7.2.0' ##NO_TEXT.
+ENDINTERFACE.
