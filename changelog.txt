@@ -8,6 +8,13 @@ Legend
 + : added
 - : removed
 
+2026-12-15 v7.2.0
+-------------------
+! trm-server ^8.2.0
++ tcode /ATRM/REST for endpoint info and diagnostics
++ reset_table_buffer api
++ log_action_output api
+
 2026-11-10 v7.1.0
 -------------------
 ! trm-server ^8.1.0

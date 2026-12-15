@@ -1,0 +1,28 @@
+name: abaplint
+
+# Minimum tested release is SAP_BASIS 758 SP2 (see README), so abaplint checks v758
+# syntax. trm-rest is built on trm-server: abaplint.json pulls its sources (the matching
+# trm-server branch) and signature stubs of SAP's REST library (abaplint-deps/).
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install abaplint
+        run: npm ci
+
+      - name: abaplint (syntax v758)
+        run: npm run lint

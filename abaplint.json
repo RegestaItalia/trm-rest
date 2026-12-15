@@ -1,0 +1,40 @@
+{
+  "global": {
+    "files": [
+      "/src/**/*.*"
+    ]
+  },
+  "dependencies": [
+    {
+      "folder": "/abaplint-deps",
+      "files": "/*.{abap,xml}"
+    },
+    {
+      "url": "https://github.com/abaplint/deps",
+      "folder": "/deps",
+      "files": "/src/**/*.*"
+    },
+    {
+      "url": "https://github.com/RegestaItalia/trm-server",
+      "branch": "8.2.0",
+      "files": "/src/**/*.*"
+    }
+  ],
+  "syntax": {
+    "version": "v758",
+    "errorNamespace": "^(/ATRM/|LCL_|TY_|LIF_)"
+  },
+  "rules": {
+    "begin_end_names": true,
+    "check_ddic": true,
+    "check_include": true,
+    "check_syntax": true,
+    "global_class": true,
+    "implement_methods": true,
+    "method_implemented_twice": true,
+    "parser_error": true,
+    "superclass_final": true,
+    "unknown_types": true,
+    "xml_consistency": true
+  }
+}

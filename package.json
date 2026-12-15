@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "lint": "abaplint",
+    "lint:fix": "abaplint --fix",
+    "check:format-only": "node scripts/check-format-only.mjs"
+  },
+  "devDependencies": {
+    "@abaplint/cli": "^2.119.46"
+  }
+}
