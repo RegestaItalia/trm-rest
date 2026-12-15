@@ -22,15 +22,15 @@
    <I18N_TPOOL>
     <TSTCT>
      <SPRSL>D</SPRSL>
-     <TTEXT>TRM-Aktionsprotokoll</TTEXT>
+     <TTEXT>TRM-REST-Informationen</TTEXT>
     </TSTCT>
     <TSTCT>
      <SPRSL>F</SPRSL>
-     <TTEXT>Journal des actions TRM</TTEXT>
+     <TTEXT>Informations TRM REST</TTEXT>
     </TSTCT>
     <TSTCT>
      <SPRSL>I</SPRSL>
-     <TTEXT>Log delle azioni TRM</TTEXT>
+     <TTEXT>Informazioni TRM REST</TTEXT>
     </TSTCT>
    </I18N_TPOOL>
   </asx:values>
