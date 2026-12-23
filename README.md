@@ -38,7 +38,7 @@ Full documentation can be seen at [https://docs.trmregistry.com](https://docs.tr
 
 # Basic Usage
 
-In a typical scenario, TRM Client connects to a SAP system through a **System Connector** (RFC SDK, REST, BTP, etc.).  
+In a typical scenario, TRM Client connects to a SAP system through a **System Connector** (RFC, REST or a custom plugin).  
 After checking that **trm-server** is installed on the system, the client uses its APIs to perform secure and controlled transport export and import operations.  
 If not installed, the client can still communicate directly with the SAP system, but with limited capabilities and without extended TRM features.
 
