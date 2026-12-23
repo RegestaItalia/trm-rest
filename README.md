@@ -27,31 +27,9 @@ TRM introduces **package-based software delivery** to the SAP ecosystem, bringin
 
 It acts as a lightweight HTTP layer on top of **trm-server**, exposing the same APIs via REST (instead of RFC).
 
-```
-                  ┌──────────────────────────┐
-                  │        TRM Client        │
-                  └─────────────┬────────────┘
-                                │
-                                │  HTTP / REST
-                                ▼
-                  ┌──────────────────────────┐
-                  │         trm-rest         │
-                  │   (REST Wrapper Layer)   │
-                  └─────────────┬────────────┘
-                                │
-                                │  TRM APIs
-                                ▼
-                  ┌──────────────────────────┐
-                  │        trm-server        │
-                  │    (Installed on SAP)    │
-                  └─────────────┬────────────┘
-                                │
-                                │  Native SAP APIs
-                                ▼
-                  ┌──────────────────────────┐
-                  │        SAP System        │
-                  └──────────────────────────┘
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RegestaItalia/trm-docs/main/docs/assets/architecture.svg" alt="TRM architecture: the TRM Client connects to a registry (trmregistry.com or custom) over HTTPS and to trm-server on the SAP system through RFC, REST (trm-rest) or a custom plugin">
+</p>
 
 
 # Documentation
@@ -60,7 +38,7 @@ Full documentation can be seen at [https://docs.trmregistry.com](https://docs.tr
 
 # Basic Usage
 
-In a typical scenario, TRM Client connects to a SAP system through a **System Connector** (RFC SDK, REST, BTP, etc.).  
+In a typical scenario, TRM Client connects to a SAP system through a **System Connector** (RFC, REST or a custom plugin).  
 After checking that **trm-server** is installed on the system, the client uses its APIs to perform secure and controlled transport export and import operations.  
 If not installed, the client can still communicate directly with the SAP system, but with limited capabilities and without extended TRM features.
 
